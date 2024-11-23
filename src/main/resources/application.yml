@@ -1,0 +1,26 @@
+logging:
+  level:
+    org.springframework: DEBUG
+    com.etna.gpe.mycloseshop: DEBUG
+    com.etna.gpe.mycloseshop.security_api: DEBUG
+    slf4j: DEBUG
+    org.springframework.security: DEBUG
+
+spring:
+  application:
+    name: ms-mail-api
+
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:redsnoww}
+    password: ${SPRING_MAIL_PASSWORD:secret}
+    protocol: ${SPRING_MAIL_PROTOCOL:smtp}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          ssl:
+            trust: smtp.gmail.com
