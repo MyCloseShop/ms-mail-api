@@ -2,6 +2,7 @@ package com.etna.gpe.mycloseshop.ms_mail_api.services.mail;
 
 import com.etna.gpe.mycloseshop.ms_mail_api.dto.appointment.AppointmentDto;
 import org.slf4j.Logger;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailException;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -15,6 +16,9 @@ public class MailServiceImpl implements IMailService {
 
     private final JavaMailSender mailSender;
 
+    @Value("${spring.mail.username}")
+    private String from;
+
     public MailServiceImpl(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }
@@ -26,6 +30,7 @@ public class MailServiceImpl implements IMailService {
 
 
             SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(from);
             message.setTo(appointment.client().email());
             message.setSubject("Appointment Confirmation");
             message.setText(
