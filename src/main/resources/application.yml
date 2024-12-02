@@ -10,6 +10,12 @@ spring:
   application:
     name: ms-mail-api
 
+  rabbitmq:
+    port: ${SPRING_RABBITMQ_PORT:5672}
+    host: ${SPRING_RABBITMQ_HOST:rabbitmq}
+    username: ${SPRING_RABBITMQ_USERNAME:guest}
+    password: ${SPRING_RABBITMQ_PASSWORD:guest}
+
   mail:
     host: ${SPRING_MAIL_HOST:smtp.gmail.com}
     port: ${SPRING_MAIL_PORT:587}
