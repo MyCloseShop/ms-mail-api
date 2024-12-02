@@ -6,13 +6,23 @@ logging:
     slf4j: DEBUG
     org.springframework.security: DEBUG
 
+rabbitmq:
+  exchanges:
+    appointment: appointments-exchange
+  queues:
+    appointmentCreated: appointments-created-queue
+    mailSent: mail-sent-queue
+  routing-keys:
+    appointmentCreated: appointments.created
+    mailSent: mail.sent
+
 spring:
   application:
     name: ms-mail-api
 
   rabbitmq:
     port: ${SPRING_RABBITMQ_PORT:5672}
-    host: ${SPRING_RABBITMQ_HOST:rabbitmq}
+    host: ${SPRING_RABBITMQ_HOST:localhost}
     username: ${SPRING_RABBITMQ_USERNAME:guest}
     password: ${SPRING_RABBITMQ_PASSWORD:guest}
 

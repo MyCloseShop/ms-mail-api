@@ -5,9 +5,9 @@ import com.etna.gpe.mycloseshop.ms_mail_api.mappers.appointment.IAppointmentMapp
 import com.etna.gpe.mycloseshop.ms_mail_api.services.mail.IMailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.amqp.AmqpException;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -19,8 +19,16 @@ public class AppointmentListenerImpl implements IAppointmentListener {
 
     private final Logger logger = LoggerFactory.getLogger(AppointmentListenerImpl.class);
 
+    @Value("${rabbitmq.queues.mailSent}")
+    private String mailSentQueue;
+
+    @Value(value = "${rabbitmq.queues.appointmentCreated}")
+    private String appointmentCreatedQueue;
+
     public AppointmentListenerImpl(
-            IMailService mailService, RabbitTemplate rabbitTemplate, IAppointmentMapper appointmentMapper
+            IMailService mailService,
+            RabbitTemplate rabbitTemplate,
+            IAppointmentMapper appointmentMapper
     ) {
         this.mailService = mailService;
         this.rabbitTemplate = rabbitTemplate;
@@ -28,17 +36,17 @@ public class AppointmentListenerImpl implements IAppointmentListener {
     }
 
     @Override
-    @RabbitListener(queues = "appointment-created-queue")
+    @RabbitListener(queues = "appointments-created-queue")
     public void onAppointmentCreated(AppointmentCreatedEvent event) {
         try {
-            // Email the user
+            logger.info("Message received: {}", event);
+            // Convertir et envoyer l'email
             mailService.sendAppointmentConfirmation(appointmentMapper.toDto(event));
 
-            // Send a message to the notification service
-            rabbitTemplate.convertAndSend("notification-exchange", "notification-queue", event);
-        } catch (AmqpException e) {
-            String eMessage = "Failed to send message to notification service: " + e.getMessage();
-            logger.error(eMessage);
+            // Envoyer un message de confirmation sur la queue `mail.sent`
+            rabbitTemplate.convertAndSend(mailSentQueue, event);
+        } catch (Exception e) {
+            logger.error("Failed to process appointment created event", e);
         }
     }
 }
