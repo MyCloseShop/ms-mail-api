@@ -5,6 +5,7 @@ import com.etna.gpe.mycloseshop.ms_mail_api.mappers.appointment.IAppointmentMapp
 import com.etna.gpe.mycloseshop.ms_mail_api.services.mail.IMailService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.amqp.core.TopicExchange;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,21 +19,21 @@ public class AppointmentListenerImpl implements IAppointmentListener {
     private final IAppointmentMapper appointmentMapper;
 
     private final Logger logger = LoggerFactory.getLogger(AppointmentListenerImpl.class);
+    private final TopicExchange appointmentExchange;
 
-    @Value("${rabbitmq.queues.mailSent}")
-    private String mailSentQueue;
-
-    @Value(value = "${rabbitmq.queues.appointmentCreated}")
-    private String appointmentCreatedQueue;
+    @Value("${rabbitmq.routing-keys.mailSent}")
+    String mailSentRoutingKey;
 
     public AppointmentListenerImpl(
             IMailService mailService,
             RabbitTemplate rabbitTemplate,
-            IAppointmentMapper appointmentMapper
+            IAppointmentMapper appointmentMapper,
+            TopicExchange appointmentExchange
     ) {
         this.mailService = mailService;
         this.rabbitTemplate = rabbitTemplate;
         this.appointmentMapper = appointmentMapper;
+        this.appointmentExchange = appointmentExchange;
     }
 
     @Override
@@ -44,7 +45,7 @@ public class AppointmentListenerImpl implements IAppointmentListener {
             mailService.sendAppointmentConfirmation(appointmentMapper.toDto(event));
 
             // Envoyer un message de confirmation sur la queue `mail.sent`
-            rabbitTemplate.convertAndSend(mailSentQueue, event);
+            rabbitTemplate.convertAndSend(appointmentExchange.getName(), mailSentRoutingKey, event);
         } catch (Exception e) {
             logger.error("Failed to process appointment created event", e);
         }
