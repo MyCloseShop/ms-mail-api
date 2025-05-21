@@ -16,6 +16,9 @@ rabbitmq:
     appointmentCreated: appointments.created
     mailSent: mail.sent
 
+server:
+  port: 8085
+
 spring:
   application:
     name: ms-mail-api
