@@ -11,6 +11,7 @@ public interface IAppointmentMapper {
     @Mapping(target = "shop.shopName", source = "shopName")
     @Mapping(target = "service.duration", source = "serviceDuration")
     @Mapping(target = "service.name", source = "serviceName")
+    @Mapping(target = "service.description", source = "serviceDescription")
     @Mapping(target = "client.email", source = "clientEmail")
     @Mapping(target = "client.username", source = "clientUsername")
     @Mapping(target = "client.firstName", source = "clientFirstname")

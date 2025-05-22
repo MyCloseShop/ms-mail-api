@@ -93,7 +93,7 @@ COPY ./script/entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 
-FROM amazoncorretto:21-alpine-jdk AS executable
+FROM eclipse-temurin:21-jre-jammy AS executable
 WORKDIR /app
 COPY ./target/app.jar app.jar
 EXPOSE 8080
