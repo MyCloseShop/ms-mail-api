@@ -9,12 +9,24 @@ logging:
 rabbitmq:
   exchanges:
     appointment: appointments-exchange
+    user: user-exchange
   queues:
     appointmentCreated: appointments-created-queue
     mailSent: mail-sent-queue
+    user:
+      sent:
+        info: sent-info-user-queue
+      get:
+        info: get-info-user-queue
   routing-keys:
     appointmentCreated: appointments.created
     mailSent: mail.sent
+    userSentInfo: user.sent.info
+    get:
+      info: get.info.user.key
+
+server:
+  port: ${SPRING_APP_PORT:8092}
 
 spring:
   application:

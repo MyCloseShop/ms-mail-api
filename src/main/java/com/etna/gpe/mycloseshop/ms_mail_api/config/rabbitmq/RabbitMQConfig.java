@@ -18,6 +18,15 @@ public class RabbitMQConfig {
     @Value("${rabbitmq.queues.appointmentCreated}")
     private String appointmentCreatedQueue;
 
+    @Value("${rabbitmq.exchanges.user}")
+    private String userExchange;
+
+    @Value("${rabbitmq.queues.user.sent.info}")
+    private String userSentInfoQueue;
+
+    @Value("${rabbitmq.queues.user.get.info}")
+    private String userGetInfoQueue;
+
     @Value("${rabbitmq.queues.mailSent}")
     private String mailSentQueue;
 
@@ -27,9 +36,20 @@ public class RabbitMQConfig {
     @Value("${rabbitmq.routing-keys.mailSent}")
     private String mailSentRoutingKey;
 
+    @Value("${rabbitmq.routing-keys.userSentInfo}")
+    private String userSentInfoRoutingKey;
+
+    @Value("${rabbitmq.routing-keys.get.info}")
+    private String userGetInfoRoutingKey;
+
     @Bean
     public TopicExchange appointmentExchange() {
         return new TopicExchange(appointmentExchange);
+    }
+
+    @Bean
+    public TopicExchange userExchange() {
+        return new TopicExchange(userExchange);
     }
 
     @Bean
@@ -43,13 +63,33 @@ public class RabbitMQConfig {
     }
 
     @Bean
-    public Binding bindAppointmentCreatedQueue(TopicExchange exchange, Queue appointmentCreatedQueue) {
-        return BindingBuilder.bind(appointmentCreatedQueue).to(exchange).with(appointmentCreatedRoutingKey);
+    public Queue userSentInfoQueue() {
+        return new Queue(userSentInfoQueue);
     }
 
     @Bean
-    public Binding bindMailSentQueue(TopicExchange exchange, Queue mailSentQueue) {
-        return BindingBuilder.bind(mailSentQueue).to(exchange).with(mailSentRoutingKey);
+    public Queue userGetInfoQueue() {
+        return new Queue(userGetInfoQueue);
+    }
+
+    @Bean
+    public Binding bindAppointmentCreatedQueue(TopicExchange appointmentExchange, Queue appointmentCreatedQueue) {
+        return BindingBuilder.bind(appointmentCreatedQueue).to(appointmentExchange).with(appointmentCreatedRoutingKey);
+    }
+
+    @Bean
+    public Binding bindMailSentQueue(TopicExchange appointmentExchange, Queue mailSentQueue) {
+        return BindingBuilder.bind(mailSentQueue).to(appointmentExchange).with(mailSentRoutingKey);
+    }
+
+    @Bean
+    public Binding bindUserSentInfoQueue(TopicExchange userExchange, Queue userSentInfoQueue) {
+        return BindingBuilder.bind(userSentInfoQueue).to(userExchange).with(userSentInfoRoutingKey);
+    }
+
+    @Bean
+    public Binding bindUserGetInfoQueue(TopicExchange userExchange, Queue userGetInfoQueue) {
+        return BindingBuilder.bind(userGetInfoQueue).to(userExchange).with(userGetInfoRoutingKey);
     }
 
     @Bean

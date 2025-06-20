@@ -12,9 +12,6 @@ public interface IAppointmentMapper {
     @Mapping(target = "service.duration", source = "serviceDuration")
     @Mapping(target = "service.name", source = "serviceName")
     @Mapping(target = "service.description", source = "serviceDescription")
-    @Mapping(target = "client.email", source = "clientEmail")
-    @Mapping(target = "client.username", source = "clientUsername")
-    @Mapping(target = "client.firstName", source = "clientFirstname")
-    @Mapping(target = "client.lastName", source = "clientLastname")
+    @Mapping(target = "client.id", source = "clientId")
     AppointmentDto toDto(AppointmentCreatedEvent event);
 }

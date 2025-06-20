@@ -24,10 +24,7 @@ class IAppointmentMapperTest {
         event.setShopAddress("shopAddress");
         event.setServiceName("serviceName");
         event.setServiceDuration(30);
-        event.setClientEmail("clientEmail");
-        event.setClientUsername("clientUsername");
-        event.setClientFirstname("clientFirstname");
-        event.setClientLastname("clientLastname");
+        event.setClientId("clientId");
         event.setDate("date");
         event.setStartTime("startTime");
         event.setEndTime("endTime");
@@ -52,10 +49,7 @@ class IAppointmentMapperTest {
         assertEquals(event.getShopAddress(), appointmentDto.shop().shopAddress());
         assertEquals(event.getServiceName(), appointmentDto.service().name());
         assertEquals(event.getServiceDuration(), appointmentDto.service().duration());
-        assertEquals(event.getClientEmail(), appointmentDto.client().email());
-        assertEquals(event.getClientUsername(), appointmentDto.client().username());
-        assertEquals(event.getClientFirstname(), appointmentDto.client().firstName());
-        assertEquals(event.getClientLastname(), appointmentDto.client().lastName());
+        assertEquals(event.getClientId(), appointmentDto.client().id());
         assertEquals(event.getDate(), appointmentDto.date());
         assertEquals(event.getStartTime(), appointmentDto.startTime());
         assertEquals(event.getEndTime(), appointmentDto.endTime());

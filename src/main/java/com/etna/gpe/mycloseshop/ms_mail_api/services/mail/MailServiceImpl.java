@@ -1,16 +1,15 @@
 package com.etna.gpe.mycloseshop.ms_mail_api.services.mail;
 
 import com.etna.gpe.mycloseshop.ms_mail_api.dto.appointment.AppointmentDto;
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
-import org.springframework.stereotype.Service;
-import jakarta.mail.MessagingException;
-import jakarta.mail.internet.MimeMessage;
 import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -37,9 +36,8 @@ public class MailServiceImpl implements IMailService {
         try {
             LOGGER.info("Sending appointment confirmation email to {}", appointment.client().email());
 
-
-            String dateStr = appointment.date(); // "2025-05-18"
-            String startTime = appointment.startTime(); // "14:00"
+            String dateStr = appointment.date();
+            String startTime = appointment.startTime();
 
             LocalDate date = LocalDate.parse(dateStr);
 
