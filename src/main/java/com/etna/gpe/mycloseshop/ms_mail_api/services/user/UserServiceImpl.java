@@ -29,8 +29,12 @@ public class UserServiceImpl implements IUserService {
     private final Map<String, UserInfoDto> userCache = new ConcurrentHashMap<>();
     // Map pour stocker les timestamps d'insertion dans le cache
     private final Map<String, Long> cacheTimestamps = new ConcurrentHashMap<>();
+
     @Value("${rabbitmq.routing-keys.get.info}")
     private String userGetInfoRoutingKey;
+
+    @Value("${rabbitmq.timeout.user-request:60}")
+    private int userRequestTimeoutSeconds;
 
     public UserServiceImpl(RabbitTemplate rabbitTemplate, TopicExchange userExchange) {
         this.rabbitTemplate = rabbitTemplate;
@@ -84,7 +88,7 @@ public class UserServiceImpl implements IUserService {
         }
 
         // Ajouter un timeout pour ne pas bloquer indéfiniment
-        scheduleFutureTimeout(correlationId, 10);
+        scheduleFutureTimeout(correlationId, userRequestTimeoutSeconds);
 
         return future;
     }

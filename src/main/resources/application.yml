@@ -24,6 +24,11 @@ rabbitmq:
     userSentInfo: user.sent.info
     get:
       info: get.info.user.key
+  timeout:
+    user-request: 60  # Délai d'attente en secondes pour les requêtes d'informations utilisateur
+  retry:
+    max-attempts: 10  # Nombre maximum de tentatives pour récupérer les infos utilisateur
+    delay-seconds: 120  # Délai initial entre deux tentatives (avec backoff exponentiel)
 
 server:
   port: ${SPRING_APP_PORT:8092}
