@@ -13,6 +13,7 @@ rabbitmq:
   queues:
     appointmentCreated: appointments-created-queue
     mailSent: mail-sent-queue
+    appointmentPaid: appointments-paid-queue
     user:
       sent:
         info: sent-info-user-queue
