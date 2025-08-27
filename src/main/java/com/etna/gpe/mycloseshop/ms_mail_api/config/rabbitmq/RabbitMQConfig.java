@@ -18,6 +18,9 @@ public class RabbitMQConfig {
     @Value("${rabbitmq.queues.appointmentCreated}")
     private String appointmentCreatedQueue;
 
+    @Value("${rabbitmq.queues.appointmentPaid}")
+    private String appointmentPaidQueue;
+
     @Value("${rabbitmq.exchanges.user}")
     private String userExchange;
 
@@ -58,6 +61,11 @@ public class RabbitMQConfig {
     }
 
     @Bean
+    public Queue appointmentPaidQueue() {
+        return new Queue(appointmentPaidQueue);
+    }
+
+    @Bean
     public Queue mailSentQueue() {
         return new Queue(mailSentQueue);
     }
@@ -75,6 +83,11 @@ public class RabbitMQConfig {
     @Bean
     public Binding bindAppointmentCreatedQueue(TopicExchange appointmentExchange, Queue appointmentCreatedQueue) {
         return BindingBuilder.bind(appointmentCreatedQueue).to(appointmentExchange).with(appointmentCreatedRoutingKey);
+    }
+
+    @Bean
+    public Binding bindAppointmentPaidQueue(TopicExchange appointmentExchange, Queue appointmentPaidQueue) {
+        return BindingBuilder.bind(appointmentPaidQueue).to(appointmentExchange).with("appointments.paid");
     }
 
     @Bean

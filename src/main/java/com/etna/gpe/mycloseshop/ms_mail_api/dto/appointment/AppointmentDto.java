@@ -10,6 +10,7 @@ import lombok.Builder;
 public record AppointmentDto(
         String id,
         ShopDto shop,
+        String quoteId,
         ServiceDto service,
         UserDto client,
         String date,

@@ -93,6 +93,37 @@ public class AppointmentListenerImpl implements IAppointmentListener {
         }
     }
 
+    @Override
+    @RabbitListener(queues = "appointments-paid-queue")
+    public void onAppointmentPaid(AppointmentCreatedEvent event) {
+        // Cette méthode peut être implémentée si nécessaire pour gérer les paiements
+        logger.info("Received appointment paid event: {}", event);
+
+        var appointmentDto = appointmentMapper.toDto(event);
+        String userId = event.getClientId();
+
+        if (userId == null || userId.isEmpty()) {
+            logger.error("Client ID is missing in the appointment event");
+            return;
+        }
+
+        // Créer un PendingAppointment pour suivre les tentatives
+        PendingAppointment pending = new PendingAppointment(
+                appointmentDto,
+                event,
+                userId,
+                0,
+                System.currentTimeMillis()
+        );
+
+        // Stocker dans la file d'attente
+        pendingAppointments.put(appointmentDto.id(), pending);
+
+        // Première tentative de récupération des informations utilisateur
+        processUserInfoRequest(pending);
+
+    }
+
     private void processUserInfoRequest(PendingAppointment pending) {
         // Incrémenter le compteur de tentatives
         pending.incrementAttempts();
